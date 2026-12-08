@@ -1,5 +1,3 @@
--- Лабораторная работа 7. Учет успеваемости студентов ФМиИТ.
--- Для каждого нового подключения SQLite следует включать foreign_keys.
 PRAGMA foreign_keys = ON;
 
 BEGIN;
@@ -16,7 +14,6 @@ CREATE TABLE disciplines (
     name TEXT NOT NULL UNIQUE CHECK (length(trim(name)) > 0)
 ) STRICT;
 
--- Суффикс — две последние цифры номера группы, общие для всех ее курсов.
 CREATE TABLE study_groups (
     group_id INTEGER PRIMARY KEY,
     program_id INTEGER NOT NULL,
@@ -61,8 +58,6 @@ CREATE TABLE curriculum (
         ON UPDATE CASCADE ON DELETE RESTRICT
 ) STRICT;
 
--- Общий program_id связывает студента с его планом. Вид аттестации
--- в результате должен совпадать с видом аттестации в учебном плане.
 CREATE TABLE assessments (
     student_id INTEGER NOT NULL,
     program_id INTEGER NOT NULL,
@@ -124,8 +119,6 @@ BEGIN
     SELECT RAISE(ABORT, 'Срок обучения короче учебного плана');
 END;
 
--- Интервалы номеров по учебным годам. NULL означает бессрочный интервал.
--- Для исторического отчета достаточно подставить нужный начальный год интервала.
 CREATE VIEW group_number_periods AS
 WITH RECURSIVE courses(course_no) AS (
     VALUES (1)
@@ -142,7 +135,6 @@ FROM study_groups AS g
 JOIN programs AS p USING (program_id)
 JOIN courses AS c ON c.course_no <= p.duration_years;
 
--- Учебный год начинается 1 сентября по местному времени приложения.
 CREATE VIEW current_groups AS
 WITH academic_year(start_year) AS (
     SELECT CAST(strftime('%Y', 'now', 'localtime', 'start of month', '-8 months') AS INTEGER)
@@ -153,7 +145,6 @@ FROM group_number_periods AS n
 JOIN academic_year AS y ON n.from_year <= y.start_year
     AND (n.through_year IS NULL OR y.start_year <= n.through_year);
 
--- Для сводок и рейтингов берется последняя попытка, для истории — все попытки.
 CREATE VIEW final_assessments AS
 SELECT a.*
 FROM assessments AS a
