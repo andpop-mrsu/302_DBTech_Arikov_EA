@@ -1,0 +1,156 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f5f6f8;
+    color: #202a35;
+    font: 16px/1.5 system-ui, sans-serif;
+}
+
+header {
+    background: #233750;
+    padding: 18px max(24px, calc((100% - 1200px) / 2));
+}
+
+header a {
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+main {
+    max-width: 1248px;
+    margin: auto;
+    padding: 28px 24px 48px;
+}
+
+h1 {
+    margin: 0 0 22px;
+    font-size: 30px;
+}
+
+h2 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+a {
+    color: #185ba4;
+}
+
+.filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    margin: 20px 0;
+    border: 1px solid #d6dce3;
+    border-radius: 6px;
+    background: white;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 13px 15px;
+    text-align: left;
+    border-bottom: 1px solid #e1e6eb;
+}
+
+th {
+    background: #e8edf3;
+    font-size: 14px;
+}
+
+tr:last-child td {
+    border-bottom: 0;
+}
+
+.actions a {
+    display: inline-block;
+    margin: 3px 12px 3px 0;
+}
+
+input, select, button {
+    font: inherit;
+}
+
+input:not([type="radio"]), select {
+    padding: 8px 10px;
+    border: 1px solid #9faab8;
+    border-radius: 4px;
+    background: white;
+    color: inherit;
+}
+
+button, .button {
+    display: inline-block;
+    padding: 9px 16px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: #185ba4;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover, .button:hover {
+    background: #13477f;
+}
+
+.editor {
+    max-width: 620px;
+    padding: 24px;
+    background: white;
+    border: 1px solid #d6dce3;
+    border-radius: 6px;
+}
+
+.editor > label {
+    display: grid;
+    gap: 5px;
+    margin-bottom: 16px;
+    font-weight: 500;
+}
+
+fieldset {
+    margin: 0 0 20px;
+    padding: 10px 12px;
+    border: 1px solid #d6dce3;
+    border-radius: 4px;
+}
+
+fieldset label {
+    margin-right: 20px;
+}
+
+.cancel {
+    margin-left: 12px;
+}
+
+.danger, .error {
+    color: #a52222;
+}
+
+.delete {
+    background: #a52222;
+}
+
+.delete:hover {
+    background: #801b1b;
+}
+
+#course {
+    color: #485b70;
+    margin-top: -6px;
+}
